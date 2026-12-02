@@ -18,4 +18,5 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python send_question.py
+        # Envio manual sorteia outra questão, para não repetir a do horário
+        run: python send_question.py ${{ github.event_name == 'workflow_dispatch' && '--random' || '' }}

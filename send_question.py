@@ -118,6 +118,7 @@ def main():
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--validate", action="store_true")
     parser.add_argument("--index", type=int, help="número da questão (começa em 1)")
+    parser.add_argument("--random", action="store_true", help="sorteia uma questão diferente da do horário")
     args = parser.parse_args()
 
     questions = load_questions()
@@ -132,6 +133,10 @@ def main():
 
     if args.index:
         index, seed = args.index - 1, int(time.time())
+    elif args.random:
+        scheduled, _ = pick_index(total)
+        index = random.choice([i for i in range(total) if i != scheduled])
+        seed = int(time.time())
     else:
         index, seed = pick_index(total)
 
