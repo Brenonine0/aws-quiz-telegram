@@ -1,11 +1,14 @@
 name: Enviar questao AWS
 
+# Disparado a cada 20 minutos pelo cron-job.org (via API do GitHub), porque o
+# agendador nativo do GitHub ("schedule") é lento e pula execuções.
 on:
-  schedule:
-    # a cada 20 minutos, 24h por dia. Minutos "quebrados" porque o GitHub
-    # atrasa ou pula execuções agendadas em horários redondos (:00, :20, :40).
-    - cron: "7,27,47 * * * *"
-  workflow_dispatch: # permite enviar manualmente pela aba Actions
+  workflow_dispatch:
+    inputs:
+      aleatoria:
+        description: "Sortear uma questão diferente da do horário (para testes manuais)"
+        type: boolean
+        default: false
 
 jobs:
   send:
@@ -20,5 +23,4 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        # Envio manual sorteia outra questão, para não repetir a do horário
-        run: python send_question.py ${{ github.event_name == 'workflow_dispatch' && '--random' || '' }}
+        run: python send_question.py ${{ inputs.aleatoria && '--random' || '' }}
