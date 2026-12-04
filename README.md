@@ -2,7 +2,7 @@
 
 Envia uma questão da certificação **AWS Certified Cloud Practitioner (CLF-C02)** a cada 20 minutos, 24h por dia, como quiz do Telegram. Você toca na alternativa e o Telegram mostra na hora se acertou, junto com a explicação resumida.
 
-- 110 questões nos 4 domínios da prova (Conceitos de Nuvem, Segurança, Tecnologia, Cobrança)
+- 318 questões originais nos 4 domínios (inclui questões "Escolha 2") da prova (Conceitos de Nuvem, Segurança, Tecnologia, Cobrança)
 - As questões são embaralhadas a cada ciclo: todas aparecem antes de repetir
 - A ordem das alternativas muda a cada envio, para você não decorar a posição
 - Roda de graça no GitHub Actions, com o PC desligado
